@@ -1,0 +1,40 @@
+# Local configuration and credentials
+.DS_Store
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+
+# CDK and TypeScript
+node_modules/
+cdk.out/
+dist/
+*.tsbuildinfo
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local weights, recordings and inference output
+/models/
+/recordings/
+/transcripts/
+/benchmarks/private/
+*.onnx
+*.onnx.data
+*.safetensors
+*.nemo
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.webm
+*.mp4
+/benchmarks/data/
+
+/engine/target/

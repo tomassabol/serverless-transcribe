@@ -1,0 +1,1036 @@
+{
+  "date": "2026-12-16",
+  "region": "eu-west-1",
+  "architecture": "arm64",
+  "memoryMB": 4096,
+  "baseline": "speechDetection",
+  "lambdaUSDPerGBSecond": 1.33334e-05,
+  "amazonUSDPerAudioSecond": 0.0001,
+  "dataset": "google/fleurs",
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "localScreen": {
+    "speechDetection": {
+      "en_us": {
+        "wer": 8.62,
+        "cer": 5.49,
+        "words": 650,
+        "wordErrors": 56,
+        "characters": 3132,
+        "characterErrors": 172
+      },
+      "da_dk": {
+        "wer": 27.25,
+        "cer": 11.27,
+        "words": 657,
+        "wordErrors": 179,
+        "characters": 3283,
+        "characterErrors": 370
+      },
+      "sk_sk": {
+        "wer": 14.86,
+        "cer": 5.2,
+        "words": 599,
+        "wordErrors": 89,
+        "characters": 3404,
+        "characterErrors": 177
+      },
+      "overall": {
+        "wer": 17.0,
+        "cer": 7.32,
+        "words": 1906,
+        "wordErrors": 324,
+        "characters": 9819,
+        "characterErrors": 719
+      }
+    },
+    "speechDetectionWithNewBoundaries": {
+      "en_us": {
+        "wer": 8.15,
+        "cer": 4.92,
+        "words": 650,
+        "wordErrors": 53,
+        "characters": 3132,
+        "characterErrors": 154
+      },
+      "da_dk": {
+        "wer": 25.88,
+        "cer": 10.51,
+        "words": 657,
+        "wordErrors": 170,
+        "characters": 3283,
+        "characterErrors": 345
+      },
+      "sk_sk": {
+        "wer": 14.02,
+        "cer": 4.67,
+        "words": 599,
+        "wordErrors": 84,
+        "characters": 3404,
+        "characterErrors": 159
+      },
+      "overall": {
+        "wer": 16.11,
+        "cer": 6.7,
+        "words": 1906,
+        "wordErrors": 307,
+        "characters": 9819,
+        "characterErrors": 658
+      }
+    },
+    "newExportWithOldBoundaries": {
+      "en_us": {
+        "wer": 7.23,
+        "cer": 3.22,
+        "words": 650,
+        "wordErrors": 47,
+        "characters": 3132,
+        "characterErrors": 101
+      },
+      "da_dk": {
+        "wer": 18.57,
+        "cer": 6.98,
+        "words": 657,
+        "wordErrors": 122,
+        "characters": 3283,
+        "characterErrors": 229
+      },
+      "sk_sk": {
+        "wer": 9.68,
+        "cer": 3.5,
+        "words": 599,
+        "wordErrors": 58,
+        "characters": 3404,
+        "characterErrors": 119
+      },
+      "overall": {
+        "wer": 11.91,
+        "cer": 4.57,
+        "words": 1906,
+        "wordErrors": 227,
+        "characters": 9819,
+        "characterErrors": 449
+      }
+    },
+    "updatedModel": {
+      "en_us": {
+        "wer": 6.46,
+        "cer": 2.84,
+        "words": 650,
+        "wordErrors": 42,
+        "characters": 3132,
+        "characterErrors": 89
+      },
+      "da_dk": {
+        "wer": 17.96,
+        "cer": 6.21,
+        "words": 657,
+        "wordErrors": 118,
+        "characters": 3283,
+        "characterErrors": 204
+      },
+      "sk_sk": {
+        "wer": 9.18,
+        "cer": 2.94,
+        "words": 599,
+        "wordErrors": 55,
+        "characters": 3404,
+        "characterErrors": 100
+      },
+      "overall": {
+        "wer": 11.28,
+        "cer": 4.0,
+        "words": 1906,
+        "wordErrors": 215,
+        "characters": 9819,
+        "characterErrors": 393
+      }
+    },
+    "olicorne": {
+      "en_us": {
+        "wer": 6.0,
+        "cer": 2.81,
+        "words": 650,
+        "wordErrors": 39,
+        "characters": 3132,
+        "characterErrors": 88
+      },
+      "da_dk": {
+        "wer": 18.42,
+        "cer": 6.67,
+        "words": 657,
+        "wordErrors": 121,
+        "characters": 3283,
+        "characterErrors": 219
+      },
+      "sk_sk": {
+        "wer": 9.02,
+        "cer": 2.91,
+        "words": 599,
+        "wordErrors": 54,
+        "characters": 3404,
+        "characterErrors": 99
+      },
+      "overall": {
+        "wer": 11.23,
+        "cer": 4.13,
+        "words": 1906,
+        "wordErrors": 214,
+        "characters": 9819,
+        "characterErrors": 406
+      }
+    },
+    "canaryTextOnly": {
+      "en_us": {
+        "wer": 6.62,
+        "cer": 3.35,
+        "words": 650,
+        "wordErrors": 43,
+        "characters": 3132,
+        "characterErrors": 105
+      },
+      "da_dk": {
+        "wer": 14.92,
+        "cer": 5.94,
+        "words": 657,
+        "wordErrors": 98,
+        "characters": 3283,
+        "characterErrors": 195
+      },
+      "sk_sk": {
+        "wer": 8.01,
+        "cer": 3.32,
+        "words": 599,
+        "wordErrors": 48,
+        "characters": 3404,
+        "characterErrors": 113
+      },
+      "overall": {
+        "wer": 9.92,
+        "cer": 4.21,
+        "words": 1906,
+        "wordErrors": 189,
+        "characters": 9819,
+        "characterErrors": 413
+      }
+    }
+  },
+  "original": {
+    "flacSha256": {
+      "en_us": "5f216a5eda4fdf3981fbaf5edce5b4b467448e3ff33cf4a6b8ca82e26698ca2d",
+      "da_dk": "8459d22480048fdc6d96ad6245a99f39cccf59265ec66afd5baec77892a5725a",
+      "sk_sk": "23c60ef52ddff9ca62820e312c54904e78003a06edbdf6b3d8364a0a4533f866",
+      "probe": "d4530c998418979dd73f5871d6beca3d53a31a17070b2ee9ffee6e6c2d84e4e5"
+    },
+    "batch": {
+      "speechDetection": {
+        "en_us": {
+          "words": 650,
+          "substitutions": 42,
+          "deletions": 3,
+          "insertions": 9,
+          "wordErrors": 54,
+          "characters": 3132,
+          "characterErrors": 167,
+          "wer": 8.31,
+          "cer": 5.33,
+          "seconds": 298.06,
+          "wallSeconds": 42.86,
+          "billedSeconds": 38.498,
+          "initReported": true
+        },
+        "da_dk": {
+          "words": 657,
+          "substitutions": 139,
+          "deletions": 14,
+          "insertions": 25,
+          "wordErrors": 178,
+          "characters": 3283,
+          "characterErrors": 359,
+          "wer": 27.09,
+          "cer": 10.94,
+          "seconds": 355.96,
+          "wallSeconds": 33.06,
+          "billedSeconds": 31.091,
+          "initReported": false
+        },
+        "sk_sk": {
+          "words": 599,
+          "substitutions": 73,
+          "deletions": 6,
+          "insertions": 11,
+          "wordErrors": 90,
+          "characters": 3404,
+          "characterErrors": 175,
+          "wer": 15.03,
+          "cer": 5.14,
+          "seconds": 391.48,
+          "wallSeconds": 33.5,
+          "billedSeconds": 32.289,
+          "initReported": false
+        },
+        "overall": {
+          "words": 1906,
+          "substitutions": 254,
+          "deletions": 23,
+          "insertions": 45,
+          "wordErrors": 322,
+          "characters": 9819,
+          "characterErrors": 701,
+          "wer": 16.89,
+          "cer": 7.14,
+          "seconds": 1045.5,
+          "wallSeconds": 109.42,
+          "billedSeconds": 101.878,
+          "workerUSD": 0.005433521,
+          "workerUSDPerAudioHour": 0.0187094
+        }
+      },
+      "updatedModel": {
+        "en_us": {
+          "words": 650,
+          "substitutions": 30,
+          "deletions": 5,
+          "insertions": 7,
+          "wordErrors": 42,
+          "characters": 3132,
+          "characterErrors": 91,
+          "wer": 6.46,
+          "cer": 2.91,
+          "seconds": 298.06,
+          "wallSeconds": 81.77,
+          "billedSeconds": 78.896,
+          "initReported": true,
+          "loadSeconds": 57.176794,
+          "prefetchSeconds": 52.993445
+        },
+        "da_dk": {
+          "words": 657,
+          "substitutions": 103,
+          "deletions": 11,
+          "insertions": 9,
+          "wordErrors": 123,
+          "characters": 3283,
+          "characterErrors": 219,
+          "wer": 18.72,
+          "cer": 6.67,
+          "seconds": 355.96,
+          "wallSeconds": 21.87,
+          "billedSeconds": 21.556,
+          "initReported": false
+        },
+        "sk_sk": {
+          "words": 599,
+          "substitutions": 44,
+          "deletions": 4,
+          "insertions": 6,
+          "wordErrors": 54,
+          "characters": 3404,
+          "characterErrors": 97,
+          "wer": 9.02,
+          "cer": 2.85,
+          "seconds": 391.48,
+          "wallSeconds": 23.51,
+          "billedSeconds": 21.74,
+          "initReported": false
+        },
+        "overall": {
+          "words": 1906,
+          "substitutions": 177,
+          "deletions": 20,
+          "insertions": 22,
+          "wordErrors": 219,
+          "characters": 9819,
+          "characterErrors": 407,
+          "wer": 11.49,
+          "cer": 4.15,
+          "seconds": 1045.5,
+          "wallSeconds": 127.15,
+          "billedSeconds": 122.192,
+          "workerUSD": 0.006516939,
+          "workerUSDPerAudioHour": 0.02244
+        }
+      },
+      "amazon": {
+        "en_us": {
+          "words": 650,
+          "substitutions": 26,
+          "deletions": 3,
+          "insertions": 7,
+          "wordErrors": 36,
+          "characters": 3132,
+          "characterErrors": 91,
+          "wer": 5.54,
+          "cer": 2.91,
+          "seconds": 298.06,
+          "wallSeconds": 25.93
+        },
+        "da_dk": {
+          "words": 657,
+          "substitutions": 43,
+          "deletions": 8,
+          "insertions": 12,
+          "wordErrors": 63,
+          "characters": 3283,
+          "characterErrors": 133,
+          "wer": 9.59,
+          "cer": 4.05,
+          "seconds": 355.96,
+          "wallSeconds": 21.76
+        },
+        "sk_sk": {
+          "words": 599,
+          "substitutions": 24,
+          "deletions": 5,
+          "insertions": 8,
+          "wordErrors": 37,
+          "characters": 3404,
+          "characterErrors": 118,
+          "wer": 6.18,
+          "cer": 3.47,
+          "seconds": 391.48,
+          "wallSeconds": 21.83
+        },
+        "overall": {
+          "words": 1906,
+          "substitutions": 93,
+          "deletions": 16,
+          "insertions": 27,
+          "wordErrors": 136,
+          "characters": 9819,
+          "characterErrors": 342,
+          "wer": 7.14,
+          "cer": 3.48,
+          "seconds": 1045.5,
+          "wallSeconds": 69.52,
+          "estimatedBatchUSD": 0.10455,
+          "batchUSDPerAudioHour": 0.36
+        }
+      }
+    }
+  },
+  "holdout": {
+    "flacSha256": {
+      "en_us": "28eae86b8c239a16f06325d595a00c67ab230f35fb86a6a31e39c40407441096",
+      "da_dk": "a2d2da952b7af6ba73d99446f2b7a9bd73fdbebb6f54a7322cb8cf5247bb1ea3",
+      "sk_sk": "ceb5d12b0f04ef96f9efc8f762b560dc80afac583b68a59d629174e0cf2db2d7",
+      "probe": "30722b71f04a9c9a19d795ab3c11f3b2543788a274eef9ab586ec512a62f479e"
+    },
+    "batch": {
+      "speechDetection": {
+        "en_us": {
+          "words": 622,
+          "substitutions": 22,
+          "deletions": 41,
+          "insertions": 9,
+          "wordErrors": 72,
+          "characters": 3053,
+          "characterErrors": 286,
+          "wer": 11.58,
+          "cer": 9.37,
+          "seconds": 297.52,
+          "wallSeconds": 38.11,
+          "billedSeconds": 33.698,
+          "initReported": true
+        },
+        "da_dk": {
+          "words": 625,
+          "substitutions": 137,
+          "deletions": 12,
+          "insertions": 16,
+          "wordErrors": 165,
+          "characters": 3214,
+          "characterErrors": 367,
+          "wer": 26.4,
+          "cer": 11.42,
+          "seconds": 343.78,
+          "wallSeconds": 30.08,
+          "billedSeconds": 29.672,
+          "initReported": false
+        },
+        "sk_sk": {
+          "words": 563,
+          "substitutions": 77,
+          "deletions": 9,
+          "insertions": 5,
+          "wordErrors": 91,
+          "characters": 3104,
+          "characterErrors": 155,
+          "wer": 16.16,
+          "cer": 4.99,
+          "seconds": 366.58,
+          "wallSeconds": 32.11,
+          "billedSeconds": 31.477,
+          "initReported": false
+        },
+        "overall": {
+          "words": 1810,
+          "substitutions": 236,
+          "deletions": 62,
+          "insertions": 30,
+          "wordErrors": 328,
+          "characters": 9371,
+          "characterErrors": 808,
+          "wer": 18.12,
+          "cer": 8.62,
+          "seconds": 1007.88,
+          "wallSeconds": 100.3,
+          "billedSeconds": 94.847,
+          "workerUSD": 0.005058532,
+          "workerUSDPerAudioHour": 0.0180683
+        }
+      },
+      "updatedModel": {
+        "en_us": {
+          "words": 622,
+          "substitutions": 21,
+          "deletions": 23,
+          "insertions": 3,
+          "wordErrors": 47,
+          "characters": 3053,
+          "characterErrors": 137,
+          "wer": 7.56,
+          "cer": 4.49,
+          "seconds": 297.52,
+          "wallSeconds": 20.38,
+          "billedSeconds": 17.73,
+          "initReported": false
+        },
+        "da_dk": {
+          "words": 625,
+          "substitutions": 93,
+          "deletions": 12,
+          "insertions": 7,
+          "wordErrors": 112,
+          "characters": 3214,
+          "characterErrors": 211,
+          "wer": 17.92,
+          "cer": 6.57,
+          "seconds": 343.78,
+          "wallSeconds": 22.04,
+          "billedSeconds": 19.605,
+          "initReported": false
+        },
+        "sk_sk": {
+          "words": 563,
+          "substitutions": 40,
+          "deletions": 5,
+          "insertions": 3,
+          "wordErrors": 48,
+          "characters": 3104,
+          "characterErrors": 77,
+          "wer": 8.53,
+          "cer": 2.48,
+          "seconds": 366.58,
+          "wallSeconds": 23.01,
+          "billedSeconds": 20.535,
+          "initReported": false
+        },
+        "overall": {
+          "words": 1810,
+          "substitutions": 154,
+          "deletions": 40,
+          "insertions": 13,
+          "wordErrors": 207,
+          "characters": 9371,
+          "characterErrors": 425,
+          "wer": 11.44,
+          "cer": 4.54,
+          "seconds": 1007.88,
+          "wallSeconds": 65.43,
+          "billedSeconds": 57.87,
+          "workerUSD": 0.003086415,
+          "workerUSDPerAudioHour": 0.0110242
+        }
+      },
+      "amazon": {
+        "en_us": {
+          "words": 622,
+          "substitutions": 16,
+          "deletions": 11,
+          "insertions": 2,
+          "wordErrors": 29,
+          "characters": 3053,
+          "characterErrors": 76,
+          "wer": 4.66,
+          "cer": 2.49,
+          "seconds": 297.52,
+          "wallSeconds": 116.4
+        },
+        "da_dk": {
+          "words": 625,
+          "substitutions": 31,
+          "deletions": 6,
+          "insertions": 1,
+          "wordErrors": 38,
+          "characters": 3214,
+          "characterErrors": 117,
+          "wer": 6.08,
+          "cer": 3.64,
+          "seconds": 343.78,
+          "wallSeconds": 103.08
+        },
+        "sk_sk": {
+          "words": 563,
+          "substitutions": 33,
+          "deletions": 5,
+          "insertions": 8,
+          "wordErrors": 46,
+          "characters": 3104,
+          "characterErrors": 128,
+          "wer": 8.17,
+          "cer": 4.12,
+          "seconds": 366.58,
+          "wallSeconds": 91.84
+        },
+        "overall": {
+          "words": 1810,
+          "substitutions": 80,
+          "deletions": 22,
+          "insertions": 11,
+          "wordErrors": 113,
+          "characters": 9371,
+          "characterErrors": 321,
+          "wer": 6.24,
+          "cer": 3.43,
+          "seconds": 1007.88,
+          "wallSeconds": 311.32,
+          "estimatedBatchUSD": 0.100788,
+          "batchUSDPerAudioHour": 0.36
+        }
+      }
+    }
+  },
+  "combined": {
+    "speechDetection": {
+      "en_us": {
+        "words": 1272,
+        "wordErrors": 126,
+        "deletions": 44,
+        "substitutions": 64,
+        "insertions": 18,
+        "characters": 6185,
+        "characterErrors": 453,
+        "wer": 9.91,
+        "cer": 7.32
+      },
+      "da_dk": {
+        "words": 1282,
+        "wordErrors": 343,
+        "deletions": 26,
+        "substitutions": 276,
+        "insertions": 41,
+        "characters": 6497,
+        "characterErrors": 726,
+        "wer": 26.76,
+        "cer": 11.17
+      },
+      "sk_sk": {
+        "words": 1162,
+        "wordErrors": 181,
+        "deletions": 15,
+        "substitutions": 150,
+        "insertions": 16,
+        "characters": 6508,
+        "characterErrors": 330,
+        "wer": 15.58,
+        "cer": 5.07
+      },
+      "overall": {
+        "words": 3716,
+        "wordErrors": 650,
+        "deletions": 85,
+        "substitutions": 490,
+        "insertions": 75,
+        "characters": 19190,
+        "characterErrors": 1509,
+        "wer": 17.49,
+        "cer": 7.86,
+        "seconds": 2053.38,
+        "wallSeconds": 209.72,
+        "billedSeconds": 196.725,
+        "workerUSD": 0.010492052,
+        "workerUSDPerAudioHour": 0.0183947
+      }
+    },
+    "updatedModel": {
+      "en_us": {
+        "words": 1272,
+        "wordErrors": 89,
+        "deletions": 28,
+        "substitutions": 51,
+        "insertions": 10,
+        "characters": 6185,
+        "characterErrors": 228,
+        "wer": 7.0,
+        "cer": 3.69
+      },
+      "da_dk": {
+        "words": 1282,
+        "wordErrors": 235,
+        "deletions": 23,
+        "substitutions": 196,
+        "insertions": 16,
+        "characters": 6497,
+        "characterErrors": 430,
+        "wer": 18.33,
+        "cer": 6.62
+      },
+      "sk_sk": {
+        "words": 1162,
+        "wordErrors": 102,
+        "deletions": 9,
+        "substitutions": 84,
+        "insertions": 9,
+        "characters": 6508,
+        "characterErrors": 174,
+        "wer": 8.78,
+        "cer": 2.67
+      },
+      "overall": {
+        "words": 3716,
+        "wordErrors": 426,
+        "deletions": 60,
+        "substitutions": 331,
+        "insertions": 35,
+        "characters": 19190,
+        "characterErrors": 832,
+        "wer": 11.46,
+        "cer": 4.34,
+        "seconds": 2053.38,
+        "wallSeconds": 192.58,
+        "billedSeconds": 180.062,
+        "workerUSD": 0.009603355,
+        "workerUSDPerAudioHour": 0.0168367
+      }
+    },
+    "amazon": {
+      "en_us": {
+        "words": 1272,
+        "wordErrors": 65,
+        "deletions": 14,
+        "substitutions": 42,
+        "insertions": 9,
+        "characters": 6185,
+        "characterErrors": 167,
+        "wer": 5.11,
+        "cer": 2.7
+      },
+      "da_dk": {
+        "words": 1282,
+        "wordErrors": 101,
+        "deletions": 14,
+        "substitutions": 74,
+        "insertions": 13,
+        "characters": 6497,
+        "characterErrors": 250,
+        "wer": 7.88,
+        "cer": 3.85
+      },
+      "sk_sk": {
+        "words": 1162,
+        "wordErrors": 83,
+        "deletions": 10,
+        "substitutions": 57,
+        "insertions": 16,
+        "characters": 6508,
+        "characterErrors": 246,
+        "wer": 7.14,
+        "cer": 3.78
+      },
+      "overall": {
+        "words": 3716,
+        "wordErrors": 249,
+        "deletions": 38,
+        "substitutions": 173,
+        "insertions": 38,
+        "characters": 19190,
+        "characterErrors": 663,
+        "wer": 6.7,
+        "cer": 3.45,
+        "seconds": 2053.38,
+        "wallSeconds": 380.84,
+        "estimatedBatchUSD": 0.205338,
+        "batchUSDPerAudioHour": 0.36
+      }
+    }
+  },
+  "probeAudioSeconds": 24,
+  "followupFirstCalls": [
+    {
+      "billedMs": 7499,
+      "peakMB": 1792,
+      "initMs": 1055.81,
+      "loadSeconds": 4.807578081999992,
+      "threads": 2,
+      "prefetchSeconds": 3.221841559999973,
+      "cpuPart": "0xd40",
+      "prefetchThreads": 64
+    },
+    {
+      "billedMs": 7309,
+      "peakMB": 1735,
+      "initMs": 1003.44,
+      "loadSeconds": 4.627381404999994,
+      "threads": 2,
+      "prefetchSeconds": 3.189291842999978,
+      "cpuPart": "0xd40",
+      "prefetchThreads": 16
+    },
+    {
+      "billedMs": 11587,
+      "peakMB": 1746,
+      "initMs": 1427.96,
+      "loadSeconds": 7.019819525999992,
+      "threads": 2,
+      "prefetchSeconds": 4.854657339000028,
+      "cpuPart": "0xd0c",
+      "prefetchThreads": 16
+    },
+    {
+      "billedMs": 7118,
+      "peakMB": 1776,
+      "initMs": 961.11,
+      "loadSeconds": 4.538929575999987,
+      "threads": 2,
+      "prefetchSeconds": 3.0669235120000167,
+      "cpuPart": "0xd40",
+      "prefetchThreads": 64
+    },
+    {
+      "billedMs": 9928,
+      "peakMB": 1732,
+      "initMs": 1163.14,
+      "loadSeconds": 5.737645415999964,
+      "threads": 2,
+      "prefetchSeconds": 3.6493167699999276,
+      "cpuPart": "0xd0c",
+      "prefetchThreads": 16
+    },
+    {
+      "billedMs": 9888,
+      "peakMB": 1786,
+      "initMs": 1192.15,
+      "loadSeconds": 5.655669422999949,
+      "threads": 2,
+      "prefetchSeconds": 3.569970398999999,
+      "cpuPart": "0xd0c",
+      "prefetchThreads": 64
+    },
+    {
+      "billedMs": 7351,
+      "peakMB": 1791,
+      "initMs": 1145.54,
+      "loadSeconds": 4.543806990999997,
+      "threads": 2,
+      "prefetchSeconds": 3.0785049180000215,
+      "cpuPart": "0xd40",
+      "prefetchThreads": 64
+    },
+    {
+      "billedMs": 10603,
+      "peakMB": 1745,
+      "initMs": 1342.6,
+      "loadSeconds": 6.168338017999986,
+      "threads": 2,
+      "prefetchSeconds": 4.0325581320000765,
+      "cpuPart": "0xd0c",
+      "prefetchThreads": 16
+    },
+    {
+      "billedMs": 10465,
+      "peakMB": 1737,
+      "initMs": 1607.69,
+      "loadSeconds": 5.839930035000009,
+      "threads": 2,
+      "prefetchSeconds": 3.755737537000016,
+      "cpuPart": "0xd0c",
+      "prefetchThreads": 16
+    },
+    {
+      "billedMs": 7201,
+      "peakMB": 1783,
+      "initMs": 979.67,
+      "loadSeconds": 4.564429309000047,
+      "threads": 2,
+      "prefetchSeconds": 3.1492438279999533,
+      "cpuPart": "0xd40",
+      "prefetchThreads": 64
+    }
+  ],
+  "probes": {
+    "speechDetection": [
+      {
+        "memory": 4096,
+        "firstMs": 7691,
+        "initReported": true,
+        "warmMs": [
+          1151,
+          1135,
+          1156
+        ],
+        "peakMB": 1899,
+        "warmGBSeconds": 4.604,
+        "loadSeconds": 4.682757,
+        "threads": 2,
+        "prefetchSeconds": 2.916126,
+        "cpuPart": "0xd40",
+        "initMs": 1561.93
+      },
+      {
+        "memory": 4096,
+        "firstMs": 7713,
+        "initReported": true,
+        "warmMs": [
+          1184,
+          1166,
+          1158
+        ],
+        "peakMB": 1901,
+        "warmGBSeconds": 4.664,
+        "loadSeconds": 5.265032,
+        "threads": 2,
+        "prefetchSeconds": 3.406258,
+        "cpuPart": "0xd40",
+        "initMs": 1126.54
+      },
+      {
+        "memory": 4096,
+        "firstMs": 10819,
+        "initReported": true,
+        "warmMs": [
+          2360,
+          2323,
+          2232
+        ],
+        "peakMB": 1906,
+        "warmGBSeconds": 9.292,
+        "loadSeconds": 6.384685,
+        "threads": 2,
+        "prefetchSeconds": 3.86551,
+        "cpuPart": "0xd0c",
+        "initMs": 1788.4
+      },
+      {
+        "memory": 4096,
+        "firstMs": 7325,
+        "initReported": true,
+        "warmMs": [
+          1184,
+          1270,
+          1177
+        ],
+        "peakMB": 1909,
+        "warmGBSeconds": 4.736,
+        "loadSeconds": 4.968983,
+        "threads": 2,
+        "prefetchSeconds": 3.172285,
+        "cpuPart": "0xd40",
+        "initMs": 1064.47
+      },
+      {
+        "memory": 4096,
+        "firstMs": 10730,
+        "initReported": true,
+        "warmMs": [
+          2423,
+          2264,
+          2214
+        ],
+        "peakMB": 1911,
+        "warmGBSeconds": 9.056,
+        "loadSeconds": 6.843908,
+        "threads": 2,
+        "prefetchSeconds": 4.123178,
+        "cpuPart": "0xd0c",
+        "initMs": 1309.34
+      }
+    ],
+    "updatedModel": [
+      {
+        "memory": 4096,
+        "firstMs": 40704,
+        "initReported": true,
+        "peakMB": 1839,
+        "initMs": 1656.57,
+        "loadSeconds": 37.093445487,
+        "threads": 2,
+        "prefetchSeconds": 32.97198351100002,
+        "cpuPart": "0xd40",
+        "warmMs": [
+          1512,
+          1555,
+          1466
+        ],
+        "warmGBSeconds": 6.048
+      },
+      {
+        "memory": 4096,
+        "firstMs": 40796,
+        "initReported": true,
+        "peakMB": 1840,
+        "initMs": 1204.54,
+        "loadSeconds": 37.90457300500003,
+        "threads": 2,
+        "prefetchSeconds": 33.76372144700002,
+        "cpuPart": "0xd40",
+        "warmMs": [
+          1532,
+          1541,
+          1551
+        ],
+        "warmGBSeconds": 6.164
+      },
+      {
+        "memory": 4096,
+        "firstMs": 41461,
+        "initReported": true,
+        "peakMB": 1836,
+        "initMs": 1696.78,
+        "loadSeconds": 37.93977207399999,
+        "threads": 2,
+        "prefetchSeconds": 33.79642231999999,
+        "cpuPart": "0xd40",
+        "warmMs": [
+          1484,
+          1495,
+          1550
+        ],
+        "warmGBSeconds": 5.98
+      },
+      {
+        "memory": 4096,
+        "firstMs": 7108,
+        "initReported": true,
+        "peakMB": 1836,
+        "initMs": 994.26,
+        "loadSeconds": 4.479525513999988,
+        "threads": 2,
+        "prefetchSeconds": 3.017219573000034,
+        "cpuPart": "0xd40",
+        "warmMs": [
+          1494,
+          1464,
+          1470
+        ],
+        "warmGBSeconds": 5.88
+      },
+      {
+        "memory": 4096,
+        "firstMs": 11153,
+        "initReported": true,
+        "peakMB": 1840,
+        "initMs": 1304.07,
+        "loadSeconds": 6.758460214999957,
+        "threads": 2,
+        "prefetchSeconds": 4.5880192989999955,
+        "cpuPart": "0xd0c",
+        "warmMs": [
+          2909,
+          2933,
+          2877
+        ],
+        "warmGBSeconds": 11.636
+      }
+    ]
+  }
+}
