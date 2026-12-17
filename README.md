@@ -4,7 +4,7 @@ Turn audio files into punctuated text, word timestamps and speech segments in yo
 
 Use **batch jobs** for recordings up to four hours or **synchronous requests** for clips up to 30 seconds. The IAM-authenticated API supports five Amazon Transcribe operations through a [boto3 adapter](scripts/client.py).
 
-[Quick start](#quick-start) · [API](#api) · [Benchmarks](#benchmarks) · [Operations](#operations)
+[Quick start](#quick-start) · [API](#api) · [Feature support](#amazon-transcribe-feature-support) · [Benchmarks](#benchmarks) · [Operations](#operations)
 
 ![Batch transcription in AWS. The client exchanges files with S3 and sends requests through API Gateway. The job Lambda queues work in SQS. A Graviton worker writes transcripts to S3 and updates DynamoDB.](docs/diagrams/batch.png)
 
@@ -83,19 +83,46 @@ for item in results["Items"]:
         print(item["StartTime"], item["EndTime"], item["Content"])
 ```
 
-| Operation | Behavior |
-| --- | --- |
-| `StartTranscriptionJob` | Accepts a completed object under `audio/` in the stack bucket, up to 2 GiB and four hours. Requires a unique job name and `LanguageCode`. |
-| `GetTranscriptionJob` | Returns `QUEUED`, `IN_PROGRESS`, `COMPLETED` or `FAILED`. Read `Transcript.TranscriptFileUri` on success or `FailureReason` on failure. |
-| `ListTranscriptionJobs` | Supports `Status`, `JobNameContains`, `MaxResults` and `NextToken`. Follow the token even if filtering leaves a page empty. |
-| `DeleteTranscriptionJob` | Removes a completed or failed job record. The recording and transcript remain in S3. |
-| `TranscribeAudio` | Accepts `MediaBytes` up to 2 MiB or a `MediaFileUri` up to 10 MiB. Both have a 30-second limit. |
+### Formats and languages
 
-Batch JSON provides the full text in `results.transcripts[0].transcript`, words and punctuation in `results.items`, and speech regions in `results.audio_segments`. A custom `OutputKey` must end in `.json` under `transcripts/` and can overwrite an existing object.
+Batch accepts WAV, FLAC, MP3, MP4, M4A, OGG and WebM. PyAV decodes the first audio stream to 16 kHz mono. Parakeet can transcribe speech in [supported languages](service/api/validation.py) without being told which language to use. The batch API still requires a `LanguageCode` label. The service echoes that label and does not report a detected language.
 
-**Formats and languages.** Batch accepts WAV, FLAC, MP3, MP4, M4A, OGG and WebM. PyAV decodes the first audio stream to 16 kHz mono. The model handles languages automatically. The [accepted language codes](service/api/validation.py) label the request without forcing a decoding language.
+### Amazon Transcribe feature support
 
-**Compatibility.** The [handler](service/api/handler.py) accepts AWS JSON 1.1 at `POST /` and Smithy RPC v2 CBOR at `POST /service/Transcribe/operation/{operation}`. Unsupported fields return a validation error. The service omits confidence scores, speaker labels, channel separation, streaming, custom vocabularies and PII redaction.
+The [API handler](service/api/handler.py) accepts AWS JSON 1.1 at `POST /` and Smithy RPC v2 CBOR at `POST /service/Transcribe/operation/{operation}`. Unsupported fields return a validation error.
+
+Of the 22 features below, **7 are implemented**, **1 is partial** and **14 are missing**. The five API operations support a subset of Amazon Transcribe request fields.
+
+| Amazon Transcribe feature | Status | What the service does today |
+| --- | --- | --- |
+| `StartTranscriptionJob` | ✅ Implemented | Accepts a completed S3 upload up to 2 GiB and four hours. Requires a unique job name and `LanguageCode`. |
+| `GetTranscriptionJob` | ✅ Implemented | Returns job status and, when available, the transcript URI or failure reason. |
+| `ListTranscriptionJobs` | ✅ Implemented | Supports `Status`, `JobNameContains`, `MaxResults` and `NextToken`. Follow the token even if filtering leaves a page empty. |
+| `DeleteTranscriptionJob` | ✅ Implemented | Removes a completed or failed job record. The recording and transcript stay in S3. |
+| `TranscribeAudio` | ✅ Implemented | Accepts up to 30 seconds of audio via `MediaBytes` (2 MiB) or an S3 `MediaFileUri` (10 MiB). |
+| S3 input and output | ✅ Implemented | Reads from `audio/` and writes batch transcripts to `transcripts/` in the stack bucket. |
+| Word-level timestamps | ✅ Implemented | Returns estimated start and end times for words in both batch and synchronous results. |
+| Standard JSON transcript | 🟡 Partial | Batch JSON includes text, timed words, punctuation and speech segments. Word alternatives omit confidence scores. |
+| SRT and VTT subtitles | ❌ Missing | Batch jobs produce JSON only. |
+| Channel identification | ❌ Missing | The worker mixes channels into one mono track. |
+| Automatic language identification | ❌ Missing | Batch jobs return the supplied `LanguageCode`. The API does not accept `IdentifyLanguage`. |
+| Vocabulary filtering | ❌ Missing | No word lists for masking, removing or tagging terms. |
+| Custom vocabularies | ❌ Missing | No way to supply preferred terms or pronunciations. |
+| Speaker diarization | ❌ Missing | Speech segments have timestamps but no speaker labels. |
+| Multiple-language identification | ❌ Missing | No language labels for individual speech segments. |
+| Confidence scores | ❌ Missing | Neither response format includes word confidence scores. |
+| PII redaction | ❌ Missing | Transcripts can contain personal information in plain text. |
+| `StartStreamTranscription` | ❌ Missing | Requests require a complete recording. There is no live audio endpoint. |
+| Partial result stabilization | ❌ Missing | The API returns final transcripts only. |
+| Custom language models | ❌ Missing | All requests use the same Parakeet model. |
+| Call Analytics | ❌ Missing | No call analytics jobs or reports. |
+| Medical transcription | ❌ Missing | No medical model or medical transcription API. |
+
+### Reading batch results
+
+`GetTranscriptionJob` returns `QUEUED`, `IN_PROGRESS`, `COMPLETED` or `FAILED`. Read `Transcript.TranscriptFileUri` on success or `FailureReason` on failure. A custom `OutputKey` must end in `.json` under `transcripts/` and can overwrite an existing object.
+
+The [batch JSON](service/worker/transcript.py) contains the full text in `results.transcripts[0].transcript`, words and punctuation in `results.items`, and speech regions in `results.audio_segments`.
 
 ## Benchmarks
 
@@ -115,11 +142,17 @@ The batch test used 180 Google FLEURS recordings of read speech. The latency tes
 
 ## Operations
 
-**Access.** All callers share one job namespace and can submit any recording under `audio/`. Grant `execute-api:Invoke` only to trusted principals. The CLI needs `cloudformation:DescribeStacks`. Batch users also need S3 upload access under `audio/` and read access under `transcripts/`.
+### Access
 
-**Job processing.** The job API records the input ETag in DynamoDB and queues a job reference. The worker checks the ETag before reading the audio. Silero detects speech, Parakeet transcribes it, and the worker writes the result before marking the job complete. SQS dispatches up to five batch jobs concurrently. If less than five minutes remain, the worker can save its progress and queue a continuation. A dead-letter handler marks jobs as failed after retries are exhausted.
+All callers share one job namespace and can submit any recording under `audio/`. Grant `execute-api:Invoke` only to trusted principals. The CLI needs `cloudformation:DescribeStacks`. Batch users also need S3 upload access under `audio/` and read access under `transcripts/`.
 
-**Worker settings.** The default is 3,072 MB with two ONNX threads, on demand, without SnapStart or provisioned concurrency. CodeBuild [verifies the model files](service/model.py) and [optimizes the INT8 graphs](service/optimize.py) before packaging them. Warm workers reuse the loaded model.
+### Job processing
+
+The job API records the input ETag in DynamoDB and queues a job reference. The worker checks the ETag before reading the audio. Silero detects speech, Parakeet transcribes it, and the worker writes the result before marking the job complete. SQS dispatches up to five batch jobs concurrently. If less than five minutes remain, the worker can save its progress and queue a continuation. A dead-letter handler marks jobs as failed after retries are exhausted.
+
+### Worker settings
+
+The default is 3,072 MB with two ONNX threads, on demand, without SnapStart or provisioned concurrency. CodeBuild [verifies the model files](service/model.py) and [optimizes the INT8 graphs](service/optimize.py) before packaging them. Warm workers reuse the loaded model.
 
 Override memory and threads independently. Repeat overrides on subsequent deployments to keep them.
 
@@ -127,7 +160,9 @@ Override memory and threads independently. Repeat overrides on subsequent deploy
 npm run deploy -- -c memory=3538 -c threads=2
 ```
 
-**Removal.** Run `npx cdk destroy ServerlessTranscribe` to remove the stack. The [storage policy](infra/storage.ts) retains the S3 bucket and DynamoDB table. Review those resources separately to avoid ongoing charges.
+### Removal
+
+Run `npx cdk destroy ServerlessTranscribe` to remove the stack. The [storage policy](infra/storage.ts) retains the S3 bucket and DynamoDB table. Review those resources separately to avoid ongoing charges.
 
 ## Development
 
